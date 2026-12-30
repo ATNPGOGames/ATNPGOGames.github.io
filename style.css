@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  color-scheme: dark;
+  background: #1d1645 url(images/lake.png) center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  color: #fff6e6;
+  font: 600 17px/1.5 Nunito, system-ui, sans-serif;
+}
+main {
+  flex: 1;
+  padding: clamp(48px, 11vh, 120px) max(5vw, 16px) 40px;
+  text-align: center;
+}
+h1 {
+  --o: clamp(2px, .35vw, 4px);
+  margin: 0;
+  font: 700 clamp(52px, 11vw, 136px)/.95 "Pixelify Sans", ui-monospace, monospace;
+  text-shadow: 0 var(--o) 0 #1d1645, 0 calc(2 * var(--o)) 0 #1d1645;
+}
+main p {
+  max-width: 34em;
+  margin: 24px auto 0;
+  font-size: clamp(18px, 2vw, 22px);
+  text-wrap: balance;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 24px;
+  padding: 10px max(5vw, 16px);
+  background: #1d1645;
+}
+footer p { margin: 0; }
+footer a { display: flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid #ffe28a; outline-offset: 3px; }
