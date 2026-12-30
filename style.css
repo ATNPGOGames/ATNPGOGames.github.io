@@ -1,42 +1,121 @@
-* { box-sizing: border-box; }
-html { height: 100%; }
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  margin: 0;
+:root {
   color-scheme: dark;
-  background: #1d1645 url(images/lake.png) center bottom / cover no-repeat;
-  image-rendering: pixelated;
-  color: #fff6e6;
-  font: 600 17px/1.5 Nunito, system-ui, sans-serif;
+  --ink: #1d1645;
+  --cream: #fff6e6;
+  --yellow: #ffbd4a;
+  --gutter: max(5vw, 16px);
 }
-main {
-  flex: 1;
-  padding: clamp(48px, 11vh, 120px) max(5vw, 16px) 40px;
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 17px/1.55 Nunito, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, .status { font-family: "Pixelify Sans", ui-monospace, monospace; font-weight: 700; }
+h1, h2, p { margin: 0; }
+h2 { font-size: clamp(36px, 5vw, 52px); line-height: 1.05; }
+i { display: block; image-rendering: pixelated; background-repeat: no-repeat; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* The lake */
+header {
+  min-height: 88vh;
+  min-height: 88svh;
+  padding: clamp(48px, 11vh, 120px) var(--gutter) 40px;
+  background: url(images/lake.png) center bottom / cover no-repeat;
+  image-rendering: pixelated;
   text-align: center;
 }
 h1 {
   --o: clamp(2px, .35vw, 4px);
-  margin: 0;
-  font: 700 clamp(52px, 11vw, 136px)/.95 "Pixelify Sans", ui-monospace, monospace;
-  text-shadow: 0 var(--o) 0 #1d1645, 0 calc(2 * var(--o)) 0 #1d1645;
+  font-size: clamp(52px, 11vw, 136px);
+  line-height: .95;
+  text-shadow: 0 var(--o) 0 var(--ink), 0 calc(2 * var(--o)) 0 var(--ink);
 }
-main p {
-  max-width: 34em;
-  margin: 24px auto 0;
-  font-size: clamp(18px, 2vw, 22px);
-  text-wrap: balance;
+header p { margin-top: 24px; font-size: clamp(18px, 2vw, 22px); text-wrap: balance; }
+
+/* Antsy Colony */
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(48px, 7vw, 96px) max(var(--gutter), (100% - 1140px) / 2);
 }
+.game img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.game h2 { margin: 14px 0 16px; }
+.game h2 + p { max-width: 32em; font-size: clamp(18px, 2vw, 21px); }
+.status {
+  display: inline-block;
+  padding: 2px 12px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.trail {
+  position: relative;
+  container-type: inline-size;
+  height: 130px;
+  overflow: hidden;
+  background: url(images/sand.png) 0 0 / 256px;
+  image-rendering: pixelated;
+}
+.mound {
+  position: absolute;
+  right: 2%;
+  bottom: -20px;
+  width: 248px;
+  height: 176px;
+  background: url(images/mound.png) -744px 0 / 992px;
+}
+/* The sheet has one column per direction and one row per frame. */
+.ant {
+  position: absolute;
+  left: -96px;
+  top: 10px;
+  width: 96px;
+  height: 80px;
+  background: url(images/ant_wood.png) -288px -80px / 768px;
+  animation: step .5s steps(4) infinite, march 18s linear infinite;
+}
+.ant:nth-child(even) { top: 34px; }
+.ant:nth-child(2) { animation-delay: -.1s, -3s; }
+.ant:nth-child(3) { animation-delay: -.3s, -6s; }
+.ant:nth-child(4) { animation-delay: -.2s, -9s; }
+.ant:nth-child(5) { animation-delay: -.4s, -12s; }
+.ant:nth-child(6) { animation-delay: 0s, -15s; }
+@keyframes step { to { background-position-y: -400px; } }
+@keyframes march { to { transform: translateX(calc(98cqw - 90px)); } }
+
 footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0 24px;
-  padding: 10px max(5vw, 16px);
-  background: #1d1645;
+  padding: 10px var(--gutter);
 }
-footer p { margin: 0; }
-footer a { display: flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
-a:focus-visible { outline: 3px solid #ffe28a; outline-offset: 3px; }
+footer a { display: flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 700px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
+  .game img { max-width: 220px; }
+  .mound { right: -72px; }
+  .ant { animation-duration: .5s, 9s; }
+  .ant:nth-child(n+4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ant { animation: none; }
+  .ant:nth-child(1) { left: 2%; }
+  .ant:nth-child(2) { left: 16%; }
+  .ant:nth-child(3) { left: 30%; }
+  .ant:nth-child(4) { left: 44%; }
+  .ant:nth-child(n+5) { display: none; }
+}
